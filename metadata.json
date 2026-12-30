@@ -1,0 +1,6 @@
+{
+  "name": "Ares Colony",
+  "description": "Build and manage a thriving Martian colony. Construct domes, balance power, oxygen, water, and food, survive dust storms, and unlock off-world technologies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Ares Colony</string>
+    <string name="mission_tagline">Establish humanity\'s first self-sustaining settlement on Mars.</string>
+    <string name="action_continue_colony">Resume Colony</string>
+    <string name="action_new_colony">Launch New Colony</string>
+    <string name="action_pause">Pause simulation</string>
+    <string name="action_play">Resume simulation</string>
+    <string name="action_speed_1x">1x</string>
+    <string name="action_speed_2x">2x</string>
+    <string name="action_speed_4x">4x</string>
+    <string name="nav_sector">Sector</string>
+    <string name="nav_build">Build</string>
+    <string name="nav_tech">Tech</string>
+    <string name="nav_crew">Crew</string>
+    <string name="nav_log">Log</string>
+    <string name="action_build">Construct</string>
+    <string name="action_upgrade">Upgrade</string>
+    <string name="action_demolish">Salvage</string>
+    <string name="action_repair">Repair</string>
+    <string name="action_research">Research</string>
+    <string name="action_close">Close</string>
+    <string name="action_restart">New Mission</string>
+    <string name="action_dismiss">Acknowledge</string>
+    <string name="action_speed_toggle">Cycle simulation speed</string>
+    <string name="action_sound_info">Toggle colony info</string>
+    <string name="action_supply_drop">Call Supply Pod</string>
+    <string name="cd_mars_horizon">Martian colony skyline at dawn</string>
+    <string name="cd_mars_outpost">Exploration rover and ice drilling rig on Mars</string>
+    <string name="cd_tile_empty">Empty Martian terrain sector</string>
+    <string name="cd_tile_ice">Subsurface ice deposit</string>
+    <string name="cd_tile_ore">Rich iron ore deposit</string>
+    <string name="cd_tile_ridge">Volcanic basalt ridge</string>
+</resources>

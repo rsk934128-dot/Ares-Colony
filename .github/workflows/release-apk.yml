@@ -52,18 +52,32 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "tools platform-tools"
-
-      - name: Install required Android SDK packages
+      - name: Configure pre-installed Android SDK & licenses
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" || \
-            sdkmanager --channel=1 "platforms;android-37" "build-tools;37.0.0" || \
-            sdkmanager --channel=2 "platforms;android-37" "build-tools;37.0.0" || \
-            echo "Warning: android-37 SDK package will be resolved by Gradle if available."
+          set +o pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "$GITHUB_ENV"
+          echo "${SDK_ROOT}/platform-tools" >> "$GITHUB_PATH"
+
+          SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+          if [[ -z "${SDKMANAGER}" || ! -x "${SDKMANAGER}" ]]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
+          fi
+
+          if [[ -n "${SDKMANAGER}" ]]; then
+            echo "Using sdkmanager: ${SDKMANAGER}"
+            echo "$(dirname "${SDKMANAGER}")" >> "$GITHUB_PATH"
+            mkdir -p "${SDK_ROOT}/licenses"
+            timeout 90 bash -c 'yes | "$1" --licenses >/dev/null 2>&1 || true' _ "${SDKMANAGER}"
+            yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" "platform-tools" "platforms;android-37" "build-tools;37.0.0" || \
+              yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --channel=1 "platforms;android-37" "build-tools;37.0.0" || \
+              yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --channel=2 "platforms;android-37" "build-tools;37.0.0" || \
+              echo "::warning::Could not pre-install android-37 via sdkmanager; Gradle will attempt to resolve it."
+          else
+            echo "::warning::sdkmanager not found; continuing with pre-installed SDK at ${SDK_ROOT}."
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
